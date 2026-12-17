@@ -28,7 +28,33 @@ To formulate a C program to convert a decimal number into its binary equivalent 
 ### Step 8: 
    Stop
 # Program:
-# Output:
+#include <stdio.h>
+
+int main()
+{
+    int n, binary[32], i = 0, j;
+
+    printf("Enter a decimal number: ");
+    scanf("%d", &n);
+
+    while(n > 0)
+    {
+        binary[i] = n % 2;
+        n = n / 2;
+        i++;
+    }
+
+    printf("Binary number = ");
+
+    for(j = i - 1; j >= 0; j--)
+    {
+        printf("%d", binary[j]);
+    }
+
+    return 0;
+}
+# Output:<img width="3424" height="1566" alt="WhatsApp Image 2026-12-17 at 12 26 18 PM" src="https://github.com/user-attachments/assets/2961431e-dbd9-43fe-b2b9-f5cd516fda59" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -67,7 +93,56 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 9: 
   Stop
 # Program:
-# Output:
+#include <stdio.h>
+
+int main()
+{
+    int a[10][10], r, c, i, j;
+    int min, saddle = 0;
+
+    printf("Enter rows and columns: ");
+    scanf("%d%d", &r, &c);
+
+    printf("Enter matrix elements:\n");
+    for(i = 0; i < r; i++)
+        for(j = 0; j < c; j++)
+            scanf("%d", &a[i][j]);
+
+    for(i = 0; i < r; i++)
+    {
+        min = a[i][0];
+        int col = 0;
+
+        for(j = 1; j < c; j++)
+        {
+            if(a[i][j] < min)
+            {
+                min = a[i][j];
+                col = j;
+            }
+        }
+
+        for(j = 0; j < r; j++)
+        {
+            if(a[j][col] > min)
+                break;
+        }
+
+        if(j == r)
+        {
+            printf("Saddle Point = %d\n", min);
+            printf("Position = %d %d\n", i+1, col+1);
+            saddle = 1;
+        }
+    }
+
+    if(saddle == 0)
+        printf("No Saddle Point");
+
+    return 0;
+}
+# Output:<img width="3468" height="1836" alt="WhatsApp Image 2026-12-17 at 12 31 18 PM" src="https://github.com/user-attachments/assets/e4e6b470-dd88-49d0-85bc-b2ca7db099cc" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -135,7 +210,39 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 8:
   Stop
 # Program:
-# Output:
+#include <stdio.h>
+
+int main()
+{
+    char str[100];
+    int i, j, count;
+
+    printf("Enter a string: ");
+    scanf("%s", str);
+
+    for(i = 0; str[i] != '\0'; i++)
+    {
+        count = 1;
+
+        if(str[i] == '0')
+            continue;
+
+        for(j = i + 1; str[j] != '\0'; j++)
+        {
+            if(str[i] == str[j])
+            {
+                count++;
+                str[j] = '0';
+            }
+        }
+
+        printf("%c = %d\n", str[i], count);
+    }
+
+    return 0;
+}
+# Output:<img width="3486" height="1836" alt="WhatsApp Image 2026-12-17 at 12 34 10 PM" src="https://github.com/user-attachments/assets/7677a74b-dc2e-4e85-b2a4-36c1d1214be6" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -169,7 +276,47 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 8: 
   Stop
 # Program:
-# Output:
+#include <stdio.h>
+#include <string.h>
+
+int main()
+{
+    char str[200], word[20][30];
+    int i, j, n = 0, found;
+
+    printf("Enter a string: ");
+    fgets(str, sizeof(str), stdin);
+
+    char *p = strtok(str, " \n");
+
+    while(p != NULL)
+    {
+        found = 0;
+
+        for(i = 0; i < n; i++)
+        {
+            if(strcmp(word[i], p) == 0)
+            {
+                found = 1;
+                break;
+            }
+        }
+
+        if(found == 0)
+            strcpy(word[n++], p);
+
+        p = strtok(NULL, " \n");
+    }
+
+    printf("String without duplicates:\n");
+
+    for(i = 0; i < n; i++)
+        printf("%s ", word[i]);
+
+    return 0;
+}
+# Output:<img width="3482" height="1680" alt="WhatsApp Image 2026-12-17 at 12 37 23 PM" src="https://github.com/user-attachments/assets/660a21a0-b92e-46f4-bbbc-139909cb02d6" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
