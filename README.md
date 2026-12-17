@@ -176,7 +176,30 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 10: 
   Stop
 # Program:
-# Output:
+#include <stdio.h>
+#include <string.h>
+
+int main()
+{
+    char str[100];
+    int i, len;
+
+    printf("Enter a string: ");
+    scanf("%s", str);
+
+    len = strlen(str);
+
+    printf("Reversed string: ");
+
+    for(i = len - 1; i >= 0; i--)
+    {
+        printf("%c", str[i]);
+    }
+
+    return 0;
+}
+# Output:<img width="3392" height="1836" alt="WhatsApp Image 2026-12-17 at 12 44 19 PM" src="https://github.com/user-attachments/assets/c6cec70f-d960-4636-b839-19fd9f7a83df" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
